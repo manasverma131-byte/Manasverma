@@ -1,0 +1,6 @@
+{
+  "name": "Ultimate Fitness House",
+  "description": "Complete native Android gym management app with Admin and Member portals, INR membership plans, payments, attendance, workouts, diet plans, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

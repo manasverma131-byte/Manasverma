@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin email address" },
+        "grantedByUid": { "type": "string", "description": "UID of admin who granted access" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["email", "grantedByUid", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user role and basic account metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MEMBER"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "MembershipPlan": {
+      "title": "MembershipPlan",
+      "description": "Gym membership plan catalog priced in INR (1, 3, 6, 12 months).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "durationMonths": { "type": "integer", "enum": [1, 3, 6, 12] },
+        "priceInr": { "type": "integer" },
+        "features": { "type": "array" },
+        "badge": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "durationMonths", "priceInr", "features", "active", "createdAt", "updatedAt"]
+    },
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "Gym member profile, body metrics, and membership subscription status.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Auth UID owning this member profile" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "age": { "type": "integer" },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "fitnessGoal": { "type": "string" },
+        "emergencyContact": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "membershipStatus": { "type": "string", "enum": ["PENDING", "ACTIVE", "EXPIRED", "SUSPENDED"] },
+        "startDateEpochMs": { "type": "integer" },
+        "expiryDateEpochMs": { "type": "integer" },
+        "totalFeesPaidInr": { "type": "integer" },
+        "pendingFeeInr": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "fullName", "email", "phone", "gender", "age", "heightCm", "weightKg", "fitnessGoal", "membershipStatus", "totalFeesPaidInr", "pendingFeeInr", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Fee and payment transaction recorded in INR.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberName": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "Cash", "Card", "Bank Transfer"] },
+        "status": { "type": "string", "enum": ["PAID", "PENDING", "PARTIAL", "REFUNDED"] },
+        "referenceNo": { "type": "string" },
+        "notes": { "type": "string" },
+        "paidDateEpochMs": { "type": "integer" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "ownerUid", "memberName", "planName", "amountInr", "paymentMethod", "status", "paidDateEpochMs", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily gym check-in attendance record.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberName": { "type": "string" },
+        "dateKey": { "type": "string", "description": "ISO date YYYY-MM-DD" },
+        "checkInEpochMs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PRESENT", "LATE", "ABSENT"] },
+        "markedByUid": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "ownerUid", "memberName", "dateKey", "checkInEpochMs", "status", "markedByUid", "createdAt", "updatedAt"]
+    },
+    "WorkoutPlan": {
+      "title": "WorkoutPlan",
+      "description": "Assigned or general workout routine.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string" },
+        "ownerUid": { "type": "string", "description": "Target member UID or 'ALL' for general plans" },
+        "memberName": { "type": "string" },
+        "title": { "type": "string" },
+        "focusArea": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "scheduleDays": { "type": "string" },
+        "exercises": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "focusArea", "difficulty", "scheduleDays", "exercises", "createdAt", "updatedAt"]
+    },
+    "DietPlan": {
+      "title": "DietPlan",
+      "description": "Assigned or general nutrition and macro plan.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string" },
+        "ownerUid": { "type": "string", "description": "Target member UID or 'ALL' for general plans" },
+        "memberName": { "type": "string" },
+        "title": { "type": "string" },
+        "goal": { "type": "string" },
+        "caloriesTarget": { "type": "integer" },
+        "proteinGrams": { "type": "integer" },
+        "carbsGrams": { "type": "integer" },
+        "fatGrams": { "type": "integer" },
+        "meals": { "type": "array" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "title", "goal", "caloriesTarget", "proteinGrams", "carbsGrams", "fatGrams", "meals", "createdAt", "updatedAt"]
+    },
+    "ProgressLog": {
+      "title": "ProgressLog",
+      "description": "Member body metrics progress entry.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "bodyFatPct": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "bicepCm": { "type": "number" },
+        "notes": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "ownerUid", "memberName", "dateKey", "weightKg", "recordedByUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin UID registry"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account and RBAC role document"
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/MembershipPlan" },
+      "description": "Membership plans priced in INR"
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/MemberProfile" },
+      "description": "Gym member profiles and active subscription details"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Member fee payments in INR"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily gym attendance logs"
+    },
+    "/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutPlan" },
+      "description": "Workout routines assigned to members or all"
+    },
+    "/diets/{dietId}": {
+      "schema": { "$ref": "#/entities/DietPlan" },
+      "description": "Diet plans assigned to members or all"
+    },
+    "/progress_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ProgressLog" },
+      "description": "Member weight and measurement logs"
+    }
+  }
+}

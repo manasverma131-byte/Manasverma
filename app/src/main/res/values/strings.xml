@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Ultimate Fitness House</string>
+    <string name="support_email">manasverma131@gmail.com</string>
+    <string name="brand_tagline">TRAIN ELITE • LIVE STRONG</string>
+    <string name="auth_member_portal">Member Portal</string>
+    <string name="auth_admin_portal">Admin Portal</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_admin_note">Authorized gym administrators only. Access is verified securely by Firebase Authentication and Cloud Firestore rules.</string>
+    <string name="auth_member_note">Sign in securely with Google to register, view your active plan, INR fee receipts, attendance, workouts, diet, and progress.</string>
+</resources>
